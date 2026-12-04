@@ -11,7 +11,7 @@ struct SearchCondition {
 
 class PhoneBook {
 public:
-    explicit PhoneBook(const std::filesystem::path& file);
+    explicit PhoneBook(const std::filesystem::path& file, bool database = false);
     const std::vector<Contact>& getContacts() const;
     const Contact& getContact(std::uint64_t id) const;
     std::uint64_t addContact(Contact contact);
@@ -30,6 +30,9 @@ private:
     std::filesystem::path path_;
     ContactValidator validator_;
 
+    bool database_;
+    ContactStore loadDatabase();
+    void saveDatabase(const ContactStore& store);
     ContactStore load();
     void save(const ContactStore& store);
     void saveChanges(const ContactStore& changed);

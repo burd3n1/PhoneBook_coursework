@@ -18,8 +18,8 @@ static std::string fieldValue(const Contact& contact, ContactField field) {
     return "";
 }
 
-PhoneBook::PhoneBook(const std::filesystem::path& file) : path_(file) {
-    store_ = load();
+PhoneBook::PhoneBook(const std::filesystem::path& file, bool database) : path_(file), database_(database) {
+    store_ = database_ ? loadDatabase() : load();
     std::set<std::uint64_t> usedIds;
     if (store_.nextId == 0) throw std::runtime_error("В файле неверный следующий ID.");
     for (Contact& contact : store_.contacts) {
@@ -43,7 +43,7 @@ const Contact& PhoneBook::getContact(std::uint64_t id) const {
 
 void PhoneBook::saveChanges(const ContactStore& changed) {
     // Если запись не удалась, прежний список в памяти остаётся на месте.
-    save(changed);
+    if (database_) saveDatabase(changed); else save(changed);
     store_ = changed;
 }
 

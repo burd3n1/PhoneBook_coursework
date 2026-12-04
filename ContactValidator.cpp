@@ -101,10 +101,10 @@ Contact ContactValidator::normalize(Contact c) const {
     if (!std::regex_match(wide(c.address), addressPattern))
         throw std::invalid_argument("Адрес не должен содержать управляющие символы.");
     checkDate(c.birthDate);
-    static const std::regex emailPattern(R"(^([A-Za-z0-9]+)[ \t]*@[ \t]*([A-Za-z0-9]+(\.[A-Za-z0-9]+)*)$)");
+    static const std::regex emailPattern(R"(^([A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)[ \t]*@[ \t]*([A-Za-z0-9]+(\.[A-Za-z0-9]+)*)$)");
     std::smatch email;
     if (!std::regex_match(c.email, email, emailPattern))
-        throw std::invalid_argument("Email: латинские буквы и цифры в имени и домене; компоненты домена могут разделяться точками.");
+        throw std::invalid_argument("Email: используйте латинские буквы, цифры и точки; точка не может быть первой, последней или повторяться подряд.");
     c.email = email[1].str() + "@" + foldCase(email[2].str());
     if (c.phones.empty()) throw std::invalid_argument("Нужен хотя бы один телефон.");
     for (auto& phone : c.phones) {
