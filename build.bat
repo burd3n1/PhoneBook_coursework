@@ -2,7 +2,10 @@
 setlocal
 cd /d "%~dp0"
 set "PATH=C:\msys64\ucrt64\bin;%PATH%"
-if not exist build mkdir build
-g++ -std=c++17 -Wall -Wextra main.cpp PhoneBook.cpp File.cpp ContactValidator.cpp ConsoleInterface.cpp -static -o build\phonebook.exe
+if not exist build-qt mkdir build-qt
+cd build-qt
+qmake6 ..\PhoneBook.pro
 if errorlevel 1 exit /b 1
-echo Ready: build\phonebook.exe
+mingw32-make -j2
+if errorlevel 1 exit /b 1
+echo Ready: build-qt\release\phonebook.exe. Start with run.bat
